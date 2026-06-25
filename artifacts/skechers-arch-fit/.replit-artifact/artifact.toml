@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Skechers Arch Fit"
+version = "1.0.0"
+id = "artifacts/skechers-arch-fit"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22176
+
+[services.development]
+run = "pnpm --filter @workspace/skechers-arch-fit run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/skechers-arch-fit", "run", "build" ]
+publicDir = "artifacts/skechers-arch-fit/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22176"
+BASE_PATH = "/"

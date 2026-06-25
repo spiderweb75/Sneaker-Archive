@@ -1,0 +1,889 @@
+# 🔥 ULTRA DETAILED PROMPT — SKECHERS ARCH FIT LUXURY SNEAKER WEBSITE
+### For: Google AI Studio (aistudio.google.com/apps) — Full Website Build
+
+---
+
+## 🎯 OVERVIEW & GOAL
+
+Build a **world-class, luxury dark-mode sneaker product website** for a **Skechers Arch Fit sneaker** — black colorway with dramatic red-glow photography. The visual style must feel like a fusion of **Apple.com's AirPods Pro page scroll storytelling** meets **Nike's premium product theatre** — cinematic, clean, dark, and dramatic. Every single pixel must feel intentional.
+
+**Design Theme:** Dark mode. Deep black backgrounds (`#050505` to `#0A0A0A`). Crimson red accent (`#C0392B` and `#E74C3C`). Subtle ember/smoke atmosphere. White for primary text. The shoe images themselves have a built-in red-glow backdrop — lean into that.
+
+**NO AI-generated images are to be used anywhere on this website. Every visual must come from the provided assets.**
+
+**Primary asset:** Image sequence ZIP at `https://files.catbox.moe/g6bpph.zip` — this contains 61 frames named `ezgif-frame-001.jpg` through `ezgif-frame-061.jpg`. These frames animate the shoe rotating from a side profile view, then the sole layers separating/exploding apart to reveal the Arch Fit technology layers. This sequence IS the hero of the website.
+
+---
+
+## 🖥️ TEMPLATE RECOMMENDATION FOR GOOGLE AI STUDIO
+
+**Use the "Blank HTML/CSS/JS" or "Vanilla Web App" template** — this is the most important choice. Do NOT use a React template or a backend template. You need a **pure single HTML file** (index.html) with embedded CSS and JavaScript. This gives you:
+- Full control over every animation
+- Direct canvas/image loading without build tools
+- GSAP CDN import without npm
+- No framework overhead slowing scroll performance
+
+In AI Studio, choose: **"Web App" → "HTML/CSS/JS" → Blank template**
+
+Everything — HTML structure, CSS styles, and all JavaScript — goes in ONE `index.html` file. No separate files needed. AI Studio serves this directly.
+
+---
+
+## 🎨 DESIGN TOKENS (EXACT VALUES — DO NOT DEVIATE)
+
+### Colors
+```
+--bg-deep:        #050505   /* main page background */
+--bg-section:     #0A0A0A   /* slightly lifted section background */
+--bg-card:        #111111   /* card/panel background */
+--accent-red:     #C0392B   /* primary red accent — buttons, highlights */
+--accent-red-hot: #E74C3C   /* hover state red — brighter */
+--accent-glow:    #FF2D1A   /* glow effects, text glow */
+--text-primary:   #F5F5F5   /* headlines, large text */
+--text-secondary: #A0A0A0   /* body text, descriptions */
+--text-muted:     #555555   /* labels, captions */
+--border-dim:     #1A1A1A   /* subtle dividers */
+--smoke:          rgba(192, 57, 43, 0.06)  /* subtle red smoke overlay */
+```
+
+### Typography — EXACT FONTS (Load from Google Fonts)
+```html
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Rajdhani:wght@300;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+```
+
+| Role | Font | Weight | Size | Color | Usage |
+|------|------|--------|------|-------|-------|
+| Hero Giant Title | `Bebas Neue` | 400 | `clamp(72px, 12vw, 160px)` | `#F5F5F5` | "ARCH FIT" hero text |
+| Hero Subtitle | `Rajdhani` | 300 | `clamp(14px, 2vw, 22px)` | `#A0A0A0` | Tagline below hero title |
+| Section Headline | `Space Grotesk` | 700 | `clamp(32px, 5vw, 64px)` | `#F5F5F5` | Section titles |
+| Feature Label | `Rajdhani` | 500 | `clamp(11px, 1.2vw, 14px)` | `#C0392B` | Small caps category labels |
+| Body Text | `Inter` | 400 | `clamp(14px, 1.5vw, 17px)` | `#A0A0A0` | Descriptions |
+| Stat Numbers | `Bebas Neue` | 400 | `clamp(48px, 7vw, 96px)` | `#F5F5F5` | Big numbers |
+| Button Text | `Space Grotesk` | 600 | `14px` | `#F5F5F5` | CTA buttons |
+| Nav Links | `Inter` | 500 | `13px` | `#A0A0A0` | Navigation |
+
+---
+
+## 🏗️ PAGE STRUCTURE — COMPLETE SECTION BY SECTION
+
+The page has **8 major sections** listed in order top to bottom:
+
+```
+1. NAVBAR (fixed, transparent → frosted on scroll)
+2. HERO (fullscreen, animated canvas, title overlay)
+3. SCROLL SEQUENCE (pinned, 61-frame animation driven by scroll)
+4. FEATURE HIGHLIGHTS (3 cards side by side, scroll reveal)
+5. TECH BREAKDOWN (dark bg, animated stat numbers)
+6. VIDEO SHOWCASE (full-width cinematic video embed)
+7. SECOND VIDEO (ambient loop section)
+8. CTA + FOOTER (buy button, minimal footer)
+```
+
+---
+
+## SECTION 1 — NAVBAR (Fixed Floating Navigation)
+
+**Position:** Fixed at top of viewport, `z-index: 9999`
+**Initial state:** Fully transparent background, no border
+**Scrolled state:** Background becomes `rgba(5,5,5,0.85)` with `backdrop-filter: blur(20px) saturate(1.5)`, and a `1px solid #1A1A1A` bottom border. Transition: `0.3s ease`.
+
+**Layout:** Flex row, `justify-content: space-between`, `align-items: center`, padding `0 5vw`, height `68px`.
+
+**Left side — Logo:**
+- Text: `ARCH FIT` in `Bebas Neue`, size `22px`, color `#F5F5F5`, letter-spacing `4px`
+- A tiny red dot `●` in `#C0392B` after the text, font-size `8px`
+
+**Center — Nav links (hide on mobile, show on desktop):**
+- Links: `Design` · `Technology` · `Comfort` · `Get Yours`
+- Font: `Inter` 500, size `13px`, color `#A0A0A0`
+- On hover: color transitions to `#F5F5F5`, with a tiny `2px` underline in `#C0392B` that slides in from left using `transform: scaleX()`. Transition `0.25s ease`.
+- Letter spacing: `1px`
+- Gap between links: `40px`
+
+**Right side — CTA Button:**
+- Text: `BUY NOW`
+- Font: `Space Grotesk` 600, size `12px`, letter-spacing `2px`
+- Background: transparent
+- Border: `1px solid #C0392B`
+- Color: `#C0392B`
+- Padding: `8px 20px`
+- Border-radius: `2px`
+- On hover: background becomes `#C0392B`, color becomes `#F5F5F5`, box-shadow: `0 0 20px rgba(192,57,43,0.4)`. Transition `0.3s ease`.
+- This button links to `https://www.skechers.com/women/shoes/walking/arch-fit/` (real Skechers page)
+
+---
+
+## SECTION 2 — HERO SECTION (Full Viewport, Canvas Animation)
+
+**Height:** `100vh`, position `relative`, overflow `hidden`
+**Background:** `#050505`
+
+**Background atmosphere effect (CSS only, no images):**
+Create an animated radial gradient that slowly pulses:
+```css
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 20% 60%, rgba(192,57,43,0.15) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 60% at 80% 40%, rgba(100,0,0,0.08) 0%, transparent 70%);
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+```
+
+**Particle system (JavaScript):**
+Create 60 floating particles using `<canvas id="particles">` that fills the entire hero. Each particle is a tiny dot (radius 1–2px) with color `rgba(192,57,43,0.3)` to `rgba(255,45,26,0.1)`. They drift upward slowly, fade in/out. Use `requestAnimationFrame`. This creates the "ember smoke" atmosphere feeling.
+
+**Center content overlay (absolutely positioned, centered):**
+```
+[EYEBROW LABEL]         ← "SKECHERS" in Rajdhani 500, 11px, #C0392B, letter-spacing: 6px
+[GIANT HERO TITLE]      ← "ARCH FIT" in Bebas Neue, clamp(80px,12vw,160px), #F5F5F5, letter-spacing: -2px
+[SUBTITLE]              ← "Where Design Meets Science" in Rajdhani 300, clamp(14px,2vw,22px), #A0A0A0, letter-spacing: 3px
+[MICRO DIVIDER]         ← A thin 40px wide, 1px tall line in #C0392B, centered, margin: 20px auto
+[SCROLL PROMPT]         ← "Scroll to explore" in Inter 400, 12px, #555555, with a small animated ↓ arrow below it
+```
+
+**Entry Animation (on page load, staggered with GSAP or CSS @keyframes):**
+- Eyebrow fades in + slides up from 20px: delay `0s`, duration `0.8s`
+- Giant title fades in + slides up from 30px: delay `0.2s`, duration `1s`
+- Subtitle: delay `0.5s`, duration `0.8s`
+- Divider line: scaleX from 0 → 1, delay `0.8s`
+- Scroll prompt: fade in, delay `1.2s`
+
+**First shoe image (frame 001):**
+Place `<img id="hero-shoe" src="https://files.catbox.moe/g6bpph.zip/ezgif-frame-001.jpg">` — WAIT. The images need to be addressed individually. **IMPORTANT INSTRUCTION TO AI STUDIO:** The image sequence files from the zip will be hosted. Each image URL follows the pattern. The zip `https://files.catbox.moe/g6bpph.zip` must be downloaded and each file placed in the project. All 61 images must be uploaded to the AI Studio project files. Then reference them as `./ezgif-frame-001.jpg`, `./ezgif-frame-002.jpg`, etc.
+
+The hero shoe image (frame 001) sits in the **lower-right quadrant** of the hero, slightly offset. Size: `50vw` wide on desktop, `80vw` on mobile. It enters with `opacity: 0 → 1` and a subtle upward drift `translateY(30px → 0)` on page load, delay `0.3s`.
+
+---
+
+## SECTION 3 — SCROLL SEQUENCE (THE STAR OF THE SHOW)
+
+This is the Apple AirPods Pro-style scroll-driven image sequence animation. This is the most important section of the entire website.
+
+**Concept:** The section is PINNED (stays fixed on screen) for the duration of the scroll sequence. As the user scrolls DOWN through this pinned section, the shoe animation plays frame by frame. The shoe starts as a side profile view (frame 001), slowly rotates to show detail, then the sole layers explosively separate revealing the Arch Fit technology (ending at frame 061). The TEXT beside the shoe changes at specific scroll intervals.
+
+**HTML Structure:**
+```html
+<section id="scroll-sequence" class="scroll-section">
+  <div class="sequence-pin-container">
+    <!-- Canvas or Image that shows current frame -->
+    <canvas id="sequence-canvas"></canvas>
+    
+    <!-- Text panels that appear/disappear based on scroll progress -->
+    <div class="seq-text seq-text-1" id="seqText1">
+      <span class="seq-label">DESIGN</span>
+      <h2 class="seq-headline">Built for the Dark.</h2>
+      <p class="seq-body">Every curve engineered in shadow. Pure black. No compromises.</p>
+    </div>
+    
+    <div class="seq-text seq-text-2" id="seqText2">
+      <span class="seq-label">UPPER</span>
+      <h2 class="seq-headline">Engineered Mesh.</h2>
+      <p class="seq-body">Lightweight knit construction breathes as you move. Flexible yet structured.</p>
+    </div>
+    
+    <div class="seq-text seq-text-3" id="seqText3">
+      <span class="seq-label">TECHNOLOGY</span>
+      <h2 class="seq-headline">Arch Fit Technology.</h2>
+      <p class="seq-body">Podiatrist-certified support. A removable Arch Fit insole delivers all-day comfort from the ground up.</p>
+    </div>
+    
+    <div class="seq-text seq-text-4" id="seqText4">
+      <span class="seq-label">SOLE</span>
+      <h2 class="seq-headline">Four Layers. One Purpose.</h2>
+      <p class="seq-body">Shoe upper. Memory foam insole. Arch Fit midsole. Rubber outsole. Each layer doing its job perfectly.</p>
+    </div>
+  </div>
+</section>
+```
+
+**CSS for scroll sequence:**
+```css
+#scroll-sequence {
+  height: 500vh; /* 5x viewport height = lots of scroll room for the animation */
+  position: relative;
+}
+.sequence-pin-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#sequence-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70vw;
+  max-width: 900px;
+  height: auto;
+}
+.seq-text {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 300px;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.seq-text.visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+.seq-label {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #C0392B;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 12px;
+}
+.seq-headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(26px, 3.5vw, 48px);
+  font-weight: 700;
+  color: #F5F5F5;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.seq-body {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 400;
+  color: #A0A0A0;
+  line-height: 1.7;
+}
+/* Scroll progress indicator */
+.scroll-progress-bar {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 120px;
+  background: #1A1A1A;
+  border-radius: 2px;
+}
+.scroll-progress-fill {
+  width: 100%;
+  background: linear-gradient(to bottom, #C0392B, #E74C3C);
+  border-radius: 2px;
+  height: 0%;
+  transition: height 0.05s linear;
+}
+/* Frame counter display */
+.frame-counter {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  color: #333333;
+  letter-spacing: 2px;
+}
+```
+
+**JavaScript for scroll sequence (CRITICAL — implement exactly this logic):**
+```javascript
+// ============================================================
+// SCROLL IMAGE SEQUENCE — APPLE AIRPODS STYLE
+// ============================================================
+
+const TOTAL_FRAMES = 61;
+const FRAME_PATH_PREFIX = './ezgif-frame-';  // local files uploaded to AI Studio
+const FRAME_PATH_SUFFIX = '.jpg';
+
+// Helper to pad frame number: 1 → "001"
+function framePath(n) {
+  return FRAME_PATH_PREFIX + String(n).padStart(3, '0') + FRAME_PATH_SUFFIX;
+}
+
+// Pre-load ALL 61 images into memory for smooth playback
+const frames = [];
+let imagesLoaded = 0;
+
+function preloadImages(callback) {
+  for (let i = 1; i <= TOTAL_FRAMES; i++) {
+    const img = new Image();
+    img.onload = () => {
+      imagesLoaded++;
+      // Update loading bar (optional)
+      const pct = (imagesLoaded / TOTAL_FRAMES) * 100;
+      const loader = document.getElementById('loader-bar');
+      if (loader) loader.style.width = pct + '%';
+      if (imagesLoaded === TOTAL_FRAMES) {
+        // Hide loader, show site
+        document.getElementById('loader').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('loader').style.display = 'none';
+        }, 500);
+        callback();
+      }
+    };
+    img.src = framePath(i);
+    frames[i - 1] = img;
+  }
+}
+
+// Canvas rendering
+const canvas = document.getElementById('sequence-canvas');
+const ctx = canvas.getContext('2d');
+
+function setCanvasSize() {
+  const img = frames[0];
+  if (!img || !img.width) return;
+  canvas.width = img.width;
+  canvas.height = img.height;
+  canvas.style.width = Math.min(img.width * 0.7, window.innerWidth * 0.65) + 'px';
+  canvas.style.height = 'auto';
+}
+
+function renderFrame(frameIndex) {
+  const img = frames[Math.max(0, Math.min(frameIndex, TOTAL_FRAMES - 1))];
+  if (!img) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0);
+  document.querySelector('.frame-counter').textContent = 
+    String(frameIndex + 1).padStart(2, '0') + ' / ' + TOTAL_FRAMES;
+}
+
+// Scroll-driven frame selection
+function getScrollProgress() {
+  const section = document.getElementById('scroll-sequence');
+  const rect = section.getBoundingClientRect();
+  const sectionHeight = section.offsetHeight - window.innerHeight;
+  const scrolled = -rect.top;
+  return Math.max(0, Math.min(1, scrolled / sectionHeight));
+}
+
+function updateScrollSequence() {
+  const progress = getScrollProgress();
+  
+  // Map scroll progress 0→1 to frame index 0→60
+  const frameIndex = Math.round(progress * (TOTAL_FRAMES - 1));
+  renderFrame(frameIndex);
+  
+  // Update progress bar
+  document.querySelector('.scroll-progress-fill').style.height = (progress * 100) + '%';
+  
+  // Text panels — show/hide based on scroll progress
+  // Text 1: frames 0–14 (progress 0.0–0.23) — "Built for the Dark"
+  // Text 2: frames 15–29 (progress 0.24–0.47) — "Engineered Mesh"
+  // Text 3: frames 30–44 (progress 0.48–0.72) — "Arch Fit Technology"
+  // Text 4: frames 45–61 (progress 0.73–1.0) — "Four Layers"
+  
+  const showText = (id, condition) => {
+    const el = document.getElementById(id);
+    if (condition) {
+      el.classList.add('visible');
+    } else {
+      el.classList.remove('visible');
+    }
+  };
+  
+  showText('seqText1', progress < 0.24);
+  showText('seqText2', progress >= 0.24 && progress < 0.48);
+  showText('seqText3', progress >= 0.48 && progress < 0.73);
+  showText('seqText4', progress >= 0.73);
+}
+
+// Scroll listener — throttled with requestAnimationFrame
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      updateScrollSequence();
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+// Initialize after all images load
+preloadImages(() => {
+  setCanvasSize();
+  renderFrame(0);
+  updateScrollSequence();
+  
+  // Trigger hero entry animations
+  document.querySelector('.hero-content').classList.add('loaded');
+});
+
+window.addEventListener('resize', setCanvasSize);
+```
+
+---
+
+## LOADING SCREEN (appears while 61 images preload)
+
+Before the site is visible, show a full-screen loading overlay:
+```html
+<div id="loader">
+  <div class="loader-inner">
+    <span class="loader-brand">ARCH FIT</span>
+    <div class="loader-track">
+      <div id="loader-bar" class="loader-bar-fill"></div>
+    </div>
+    <span class="loader-pct" id="loader-pct">Loading...</span>
+  </div>
+</div>
+```
+```css
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #050505;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease;
+}
+.loader-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 8px;
+  color: #F5F5F5;
+  display: block;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.loader-track {
+  width: 200px;
+  height: 1px;
+  background: #1A1A1A;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #C0392B, #E74C3C);
+  transition: width 0.1s linear;
+  border-radius: 1px;
+}
+.loader-pct {
+  display: block;
+  margin-top: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: #555555;
+  text-align: center;
+  letter-spacing: 2px;
+}
+```
+
+---
+
+## SECTION 4 — FEATURE HIGHLIGHTS (3 Cards)
+
+**After the scroll sequence section.**
+
+**Layout:** `display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;` on desktop. On mobile: `grid-template-columns: 1fr;`
+
+The `gap: 1px` with a `#1A1A1A` background on the grid creates thin separation lines between cards.
+
+**Scroll Animation:** When this section enters viewport (IntersectionObserver), each card animates in with a stagger — card 1 slides up from 40px with fade, then card 2, then card 3. Delay: 0ms, 120ms, 240ms. Duration: 600ms each. Use `cubic-bezier(0.25, 0.46, 0.45, 0.94)` easing.
+
+**Card 1 — COMFORT**
+- Top eyebrow label: `COMFORT` in Rajdhani 500, 10px, `#C0392B`, letter-spacing 5px
+- Icon: An SVG path drawn as a subtle foot outline, `24px × 24px`, stroke `#C0392B`, no fill, stroke-width 1.5. (Draw this with pure SVG — no external icon libraries)
+- Headline: `All-Day Arch Support` in Space Grotesk 700, `clamp(20px, 2.5vw, 30px)`, `#F5F5F5`
+- Body: `Podiatrist-certified Arch Fit insole cradles your foot for hours of fatigue-free wear.` in Inter 400, 14px, `#A0A0A0`
+- Bottom stat: `61%` in Bebas Neue, 52px, `#F5F5F5` — then below it: `more energy return` in Inter 300, 12px, `#555555`
+- Background: `#0A0A0A`
+- Padding: `48px 40px`
+- On hover: background shifts to `#111111`, and a `0 0 40px rgba(192,57,43,0.08)` box-shadow appears. Transition `0.4s`.
+
+**Card 2 — UPPER**
+- Eyebrow: `UPPER` in `#C0392B`
+- SVG icon: a mesh/grid pattern, 24×24, stroke `#C0392B`
+- Headline: `Engineered Knit` in Space Grotesk 700
+- Body: `Premium machine-washable mesh upper wraps your foot in breathable, flexible comfort.`
+- Bottom stat: `200g` large + `ultra-lightweight` small
+- Background/hover: same as Card 1
+
+**Card 3 — SOLE**
+- Eyebrow: `SOLE`
+- SVG icon: layered horizontal lines, 24×24, stroke `#C0392B`, representing the sole layers
+- Headline: `4-Layer Construction` in Space Grotesk 700
+- Body: `Each layer of the Arch Fit midsole works in harmony for cushioning, rebound, and durability.`
+- Bottom stat: `4` large + `distinct layers` small
+- Background/hover: same as Card 1
+
+---
+
+## SECTION 5 — TECH BREAKDOWN (Dark Stats Section)
+
+**Background:** `#050505` with a very subtle horizontal grain texture (CSS noise, no image):
+```css
+.tech-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,..."); /* CSS noise pattern */
+  opacity: 0.03;
+}
+```
+Actually use a repeating CSS gradient for subtle texture:
+```css
+background-image: repeating-linear-gradient(
+  0deg,
+  transparent,
+  transparent 2px,
+  rgba(255,255,255,0.01) 2px,
+  rgba(255,255,255,0.01) 4px
+);
+```
+
+**Section label:** `TECHNOLOGY` in Rajdhani 500, 11px, `#C0392B`, letter-spacing 6px, centered
+**Section title:** `The Science of Every Step` in Space Grotesk 700, `clamp(32px,5vw,60px)`, `#F5F5F5`, centered
+**Section subtitle:** `Skechers Arch Fit isn't just comfortable. It's clinically proven.` in Inter 400, 16px, `#A0A0A0`, centered, max-width 500px, centered auto
+
+Below that, a **4-column stat grid** (2 columns on mobile):
+
+Each stat block:
+- Big number (animated counting up when scrolled into view using JavaScript `countUp()`)
+- Unit label beneath
+- Thin red line divider on the left edge (3px wide, 40px tall, `#C0392B`)
+
+| Stat Number | Unit | Label |
+|-------------|------|-------|
+| 20+ | yrs | `Years of Research` |
+| 100+ | M | `Happy Wearers Worldwide` |
+| 5 | ★ | `Average Comfort Rating` |
+| 1 | day | `To Feel the Difference` |
+
+**countUp animation:**
+```javascript
+function animateCount(el, target, duration = 2000, suffix = '') {
+  let start = 0;
+  const step = (timestamp) => {
+    if (!startTime) startTime = timestamp;
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // ease out cubic
+    el.textContent = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  let startTime;
+  requestAnimationFrame(step);
+}
+// Trigger on IntersectionObserver
+```
+
+---
+
+## SECTION 6 — VIDEO SHOWCASE (Primary Video — Luxury Sneaker Commercial)
+
+**Use the uploaded video file:** `Sneaker_commercial_luxury_footwear_202606242308__online-video-cutter_com_.mp4`
+This must be uploaded to AI Studio project files and referenced as `./sneaker-commercial.mp4` (rename the file to this simpler name).
+
+**Height:** `100vh` — fullscreen video hero moment
+**Background:** `#000000`
+
+**Video element:**
+```html
+<video 
+  id="showcase-video"
+  src="./sneaker-commercial.mp4"
+  muted
+  playsinline
+  preload="metadata"
+  class="showcase-video"
+></video>
+```
+
+```css
+.showcase-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;  /* Slightly dimmed to maintain dark aesthetic */
+}
+```
+
+**Overlay gradient:**
+```css
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5,5,5,0.6) 0%,
+    rgba(5,5,5,0.1) 40%,
+    rgba(5,5,5,0.1) 60%,
+    rgba(5,5,5,0.8) 100%
+  );
+}
+```
+
+**Center text overlay on the video:**
+```
+[LABEL]     "IN MOTION"  — Rajdhani 500, 11px, #C0392B, letter-spacing 6px
+[TITLE]     "Move Like Never Before." — Space Grotesk 700, clamp(36px,5vw,72px), #F5F5F5
+[BODY]      "The Skechers Arch Fit in action. Engineered for performance. Built for life." — Inter 400, 16px, #A0A0A0
+```
+
+**Play/Pause button (center):**
+A circular button, `72px × 72px`, border `1.5px solid rgba(255,255,255,0.3)`, background `rgba(0,0,0,0.4)`, `backdrop-filter: blur(10px)`.
+Icon: SVG play triangle OR pause lines (toggle state).
+On click: plays/pauses the video.
+On hover: border becomes `1.5px solid #C0392B`, box-shadow `0 0 30px rgba(192,57,43,0.3)`.
+
+**Auto-play behavior:** When the video section scrolls into view (IntersectionObserver with threshold 0.5), automatically start playing the video. When it scrolls out, pause it. This is seamless and smooth.
+```javascript
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      showcaseVideo.play();
+    } else {
+      showcaseVideo.pause();
+    }
+  });
+}, { threshold: 0.5 });
+observer.observe(showcaseVideo);
+```
+
+---
+
+## SECTION 7 — SECOND VIDEO (Ambient Brand Section)
+
+**Use the second video:** `new__online-video-cutter_com_.mp4` — upload to AI Studio as `./brand-ambient.mp4`
+
+This section is more subtle. **NOT fullscreen.** It plays as a contained element.
+
+**Layout:** Two columns side by side. Left: video (60% width). Right: text content (40% width). On mobile: stacked.
+
+**Video:** plays looped, autoplay, muted. `object-fit: cover`. Height `520px`. Border-radius `4px`. Soft border `1px solid #1A1A1A`.
+
+**Right column text:**
+- Eyebrow: `THE EXPERIENCE` in Rajdhani, `#C0392B`
+- Headline: `Step Into Something Different.` in Space Grotesk 700, clamp(28px,3.5vw,48px), `#F5F5F5`
+- Body paragraph 1: `The Arch Fit isn't designed for gym selfies. It's for the person who walks miles, stands all day, and demands something in return.` — Inter 400, 15px, `#A0A0A0`, line-height 1.8
+- Body paragraph 2: `A shoe that gives back what the day takes out.` — Inter 300 italic, 14px, `#666666`
+- A thin `1px` horizontal line in `#1A1A1A`, margin 24px 0
+- Stat highlight: `200,000+` in Bebas Neue 64px `#F5F5F5` + `5-star reviews globally` in Inter 300 12px `#A0A0A0`
+
+**Scroll animation:** Left video slides in from left (`translateX(-40px) → translateX(0)`) and right text slides in from right (`translateX(40px) → translateX(0)`), both with `opacity: 0 → 1`. Triggered by IntersectionObserver. Duration 800ms, delay 0ms. `cubic-bezier(0.25, 0.46, 0.45, 0.94)`.
+
+---
+
+## SECTION 8 — CTA + FOOTER
+
+**CTA Block:**
+Full-width section, height `60vh`, background `#050505`.
+Center-aligned content.
+
+```
+[SMALL LABEL]    "READY TO MOVE?"  — Rajdhani 500, 11px, #C0392B, letter-spacing 6px
+[BIG TITLE]      "Your Next Step Starts Here." — Bebas Neue, clamp(48px,7vw,96px), #F5F5F5
+[TAGLINE]        "Skechers Arch Fit. Feel it from the first step." — Inter 300, 16px, #A0A0A0
+[CTA BUTTON]     "GET YOURS →" — large, prominent
+```
+
+**CTA Button styling:**
+```css
+.cta-button {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 18px 52px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #F5F5F5;
+  background: #C0392B;
+  border: none;
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.4s ease;
+}
+.cta-button:hover::before { left: 100%; } /* shimmer sweep */
+.cta-button:hover {
+  box-shadow: 0 8px 40px rgba(192,57,43,0.5);
+  transform: translateY(-2px);
+}
+.cta-button:active { transform: translateY(0); }
+```
+
+**Link:** This button links to `https://www.skechers.com/women/shoes/walking/arch-fit/`
+Button text: `GET YOURS →`
+
+**Background animation on CTA section:** Large very subtle radial gradient that pulses:
+```css
+.cta-section {
+  background: 
+    radial-gradient(ellipse 80% 60% at 50% 80%, rgba(192,57,43,0.12) 0%, transparent 70%),
+    #050505;
+}
+```
+
+**Footer (minimal):**
+Height: auto, padding `40px 5vw`
+Background: `#050505`, border-top `1px solid #0F0F0F`
+
+Two columns:
+- Left: `ARCH FIT` logo in Bebas Neue, 18px. Below: `© 2025 Skechers. All rights reserved.` in Inter 300, 12px, `#333333`
+- Right: Two links: `Privacy Policy` and `Terms of Use` in Inter 400, 12px, `#333333`, side by side with a `·` separator. No actual linked pages needed — `href="#"`.
+
+---
+
+## 🎬 ALL ANIMATIONS SUMMARY (complete list)
+
+1. **Page load hero entry:** Text elements stagger-fade-up (CSS keyframes)
+2. **Particle canvas:** Floating red embers animate continuously (`requestAnimationFrame`)
+3. **Background breathe:** Hero radial gradient pulsing (CSS `@keyframes breathe`)
+4. **Navbar scroll transition:** Background/blur on scroll (JS scroll event)
+5. **Nav hover underline:** Scale-X slide-in underline (CSS transform)
+6. **Loading bar:** Progress fill as images load (JS width update)
+7. **Image sequence scrub:** 61 frames driven by scroll position (JS canvas draw)
+8. **Text panel transitions:** Opacity + translateX based on scroll progress (JS class toggle)
+9. **Scroll progress bar:** Red fill tracks sequence progress (JS height update)
+10. **Frame counter:** Live frame number display (JS text update)
+11. **Feature cards scroll reveal:** Stagger translateY + opacity on IntersectionObserver (JS)
+12. **Card hover lift:** Background + shadow on hover (CSS)
+13. **Stat count-up:** Numbers animate from 0 on scroll into view (JS countUp)
+14. **Video auto-play/pause:** IntersectionObserver triggers play/pause
+15. **Play/pause button toggle:** Click handler with icon swap (JS)
+16. **Video section split reveal:** Left slides in from left, right from right (JS IntersectionObserver)
+17. **CTA button shimmer:** ::before pseudo sweep on hover (CSS)
+18. **CTA button lift:** translateY(-2px) on hover (CSS)
+19. **CTA background pulse:** Slow radial gradient (CSS animation)
+20. **Smooth scroll behavior:** `scroll-behavior: smooth` on html element
+
+---
+
+## 📱 RESPONSIVE DESIGN RULES
+
+**Breakpoints:**
+```css
+/* Mobile: max-width 768px */
+/* Tablet: 769px–1024px */
+/* Desktop: 1025px+ */
+```
+
+**Mobile adjustments:**
+- Navbar: hide center links, keep logo and Buy Now button only
+- Hero title font-size: `clamp(60px, 15vw, 80px)`
+- Sequence canvas: `width: 90vw`
+- Feature cards: single column stack
+- Stat grid: 2 columns
+- Section 7 (video+text): stack vertically, video on top
+- CTA title: `clamp(40px, 10vw, 60px)`
+- All section padding: `80px 5%` on mobile vs `120px 8%` on desktop
+
+**Cursor (desktop only):**
+Add a custom cursor — a small circle (12px) that follows the mouse with slight lag using lerp:
+```javascript
+const cursor = document.createElement('div');
+cursor.style.cssText = `
+  position: fixed; top: 0; left: 0;
+  width: 12px; height: 12px;
+  background: #C0392B;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, opacity 0.3s;
+  mix-blend-mode: normal;
+`;
+document.body.appendChild(cursor);
+
+let mouseX = 0, mouseY = 0;
+let curX = 0, curY = 0;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+function animateCursor() {
+  curX += (mouseX - curX) * 0.15;
+  curY += (mouseY - curY) * 0.15;
+  cursor.style.transform = `translate(${curX - 6}px, ${curY - 6}px)`;
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Expand on hoverable elements
+document.querySelectorAll('a, button, .feature-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width = '28px'; cursor.style.height = '28px'; cursor.style.background = 'transparent'; cursor.style.border = '1.5px solid #C0392B'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; cursor.style.background = '#C0392B'; cursor.style.border = 'none'; });
+});
+```
+
+---
+
+## 🔧 PERFORMANCE NOTES
+
+1. **Preload all 61 images before showing the site.** The loading screen exists for this purpose.
+2. **Canvas rendering is faster than switching img.src** for the sequence. Always use `<canvas>`.
+3. **Use `{ passive: true }` on scroll listeners** for better scroll performance.
+4. **requestAnimationFrame throttle** on scroll handler — never update canvas directly in scroll callback.
+5. **All CSS animations use `transform` and `opacity` only** — these are GPU-composited and never trigger layout reflow.
+6. **Videos use `playsinline` and `muted`** attributes — required for autoplay on mobile browsers.
+7. **IntersectionObserver** for all scroll-triggered reveals instead of scroll event math.
+
+---
+
+## 🗂️ ASSETS REFERENCE
+
+| File | Rename To | Used In |
+|------|-----------|---------|
+| `ezgif-frame-001.jpg` through `ezgif-frame-061.jpg` | Keep original names | Scroll sequence canvas |
+| `Sneaker_commercial_luxury_footwear_...mp4` | `sneaker-commercial.mp4` | Section 6 fullscreen video |
+| `new__online-video-cutter_com_.mp4` | `brand-ambient.mp4` | Section 7 ambient video |
+
+**ZIP download:** `https://files.catbox.moe/g6bpph.zip` — contains all 61 jpg frames. Extract and upload ALL to the AI Studio project. They MUST be local files — do not hotlink from catbox as it won't serve cross-origin.
+
+---
+
+## 📋 FINAL CHECKLIST
+
+- [ ] All 61 frames uploaded as local files
+- [ ] Both MP4 videos uploaded as local files
+- [ ] Google Fonts loaded from CDN
+- [ ] Custom cursor (desktop)
+- [ ] Loading screen with frame preload progress
+- [ ] Canvas-based scroll sequence (pinned, sticky)
+- [ ] 4 text panels with scroll-progress-based show/hide
+- [ ] Scroll progress bar (right side of sequence)
+- [ ] Frame counter display
+- [ ] Feature cards (3-column grid, hover effects)
+- [ ] Count-up stats
+- [ ] Fullscreen video section (auto-play on scroll into view)
+- [ ] Play/pause button with shimmer hover
+- [ ] Video + text split section (second video)
+- [ ] CTA section with shimmer button
+- [ ] Footer (minimal)
+- [ ] Responsive mobile styles
+- [ ] Smooth scroll behavior
+- [ ] No AI-generated images anywhere
+- [ ] All buttons/links point to real Skechers URL
+
+---
+
+*This prompt was generated to build the highest quality product showcase website possible using only provided assets. Every detail above is intentional — do not substitute, skip, or simplify any element.*
